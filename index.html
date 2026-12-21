@@ -299,6 +299,9 @@
   .day .when { font-weight: 700; font-variant-numeric: tabular-nums; }
   .day .where { margin: 0 0 0.2rem; font-weight: 500; }
   .day .what { margin: 0; max-width: 62ch; }
+  .day .outings-intro { margin-top: 0.75rem; }
+  .day .outings { margin: 0.35rem 0 0.6rem; padding-left: 1.2rem; max-width: 62ch; }
+  .day .outings li { margin: 0 0 0.4rem; }
   .day.free .what { color: var(--fjord); }
   .day.is-today { background: var(--white); border-left-color: var(--red); }
   .today-tag {
@@ -454,12 +457,20 @@
         <li class="day" data-start="2027-01-09">
           <div class="when">Sat, Jan 9</div>
           <div><p class="where">Lillehammer</p>
-          <p class="what">3:30 to 5 pm class with Hans and Ryan in the hotel meeting room. The rest of the day is free.</p></div>
+          <p class="what">3:30 to 5 pm class with Hans and Ryan in the hotel meeting room. The rest of the day is free.</p>
+          <p class="what outings-intro" id="lillehammer-outings"><strong>Optional outings.</strong> Good for Saturday or Sunday. Bring your student ID.</p>
+          <ul class="outings">
+            <li><strong><a href="https://eng.maihaugen.no/">Maihaugen</a></strong>: open-air museum and stave church. The ticket includes the <a href="https://eng.ol.museum.no/">Olympic Museum</a>. Some buildings may be closed in winter. 11 am to 4 pm. Students NOK 85, adults NOK 210. <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Scandic+Victoria+Lillehammer&amp;destination=Maihaugen+Lillehammer&amp;travelmode=walking">21-minute walk</a> (1.3 km), uphill.</li>
+            <li><strong><a href="https://en.lillehammer.com/things-to-do/lysgardsbakkene-ski-jumping-arena-p631373">Olympic ski jumps</a></strong> (Lysgårdsbakkene): view over the town and lake. Free. 936 steps to the top; climb only if they are open and clear of ice. <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Scandic+Victoria+Lillehammer&amp;destination=Lysg%C3%A5rdsbakkene+Hoppanlegg+Lillehammer&amp;travelmode=walking">45-minute walk</a> (2.6 km), uphill all the way.</li>
+            <li><strong><a href="https://eng.lillehammerkunstmuseum.no/">Lillehammer Art Museum</a></strong>: Norwegian art, 1800s to today. 11 am to 4 pm. Students NOK 75, adults NOK 165. <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Scandic+Victoria+Lillehammer&amp;destination=Lillehammer+Kunstmuseum&amp;travelmode=walking">3-minute walk</a> (240 m), flat.</li>
+          </ul>
+          <p class="what">Expect snow and ice, so wear your traction cleats. Visiting both museums? Buy both tickets together at the desk for 25% off. <a href="lillehammer.html#things-to-do">More things to do</a>.</p></div>
         </li>
         <li class="day" data-start="2027-01-10">
           <div class="when">Sun, Jan 10</div>
           <div><p class="where">Lillehammer, <a href="https://www.scandichotels.com/en/hotels/scandic-victoria-lillehammer">Scandic Victoria</a> meeting room</p>
-          <p class="what">Free until 4 pm. 4 to 7 pm <a href="https://www.dialogpilotene.no/">Dialogpilotene</a> session with Tonje Kristoffersen and Marit Fiske Fjalestad: introductions and the Norwegian context of religious diversity.</p></div>
+          <p class="what">Free until 4 pm. 4 to 7 pm <a href="https://www.dialogpilotene.no/">Dialogpilotene</a> session with Tonje Kristoffersen and Marit Fiske Fjalestad: introductions and the Norwegian context of religious diversity.</p>
+          <p class="what outings-intro"><strong>Optional outings before 4 pm:</strong> see <a href="#lillehammer-outings">the list under Saturday</a>. The same hours and prices apply on Sunday.</p></div>
         </li>
         <li class="day" data-start="2027-01-11">
           <div class="when">Mon, Jan 11</div>
@@ -585,7 +596,7 @@
 
 <footer>
   <p>THEO 228, University of St. Thomas. Faculty: Hans Gustafson and Ryan Dulkin.</p>
-  <p>Last updated December 17, 2026.</p>
+  <p>Last updated December 21, 2026.</p>
 </footer>
 
 <script>
