@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Medicines and Customs | THEO 228 Norway, J-Term 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --snow: #F4F7F9;
+    --white: #FFFFFF;
+    --ink: #212F63;
+    --fjord: #4F6D85;
+    --frost: #DCE5EC;
+    --red: #EF2D2F;
+    --red-strong: #C8102E;
+    --mn-green: #0B4938;
+    --font: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: var(--snow);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+  a { color: var(--ink); text-underline-offset: 3px; }
+  a:hover { color: var(--red); }
+  :focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+
+  /* Header and navigation */
+  .site-header {
+    background: var(--ink);
+    color: var(--white);
+  }
+  .site-header .inner {
+    max-width: 68rem;
+    margin: 0 auto;
+    padding: 0.9rem 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 2rem;
+  }
+  .wordmark {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 1.05rem;
+    white-space: nowrap;
+  }
+  .wordmark span { font-weight: 400; opacity: 0.75; }
+  nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 0.25rem 1.25rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  nav a {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.97rem;
+    padding: 0.25rem 0;
+    display: inline-block;
+  }
+  nav a:hover { color: var(--white); text-decoration: underline; }
+  nav a[aria-current="page"] { border-bottom: 2px solid var(--white); }
+  nav a.emergency {
+    background: var(--red-strong);
+    padding: 0.3rem 0.75rem;
+    border-radius: 3px;
+    font-weight: 700;
+  }
+  .emergency-mobile { display: none; }
+  @media (max-width: 720px) {
+    .site-header .inner { justify-content: space-between; }
+    .emergency-mobile {
+      display: inline-block;
+      color: var(--white);
+      text-decoration: none;
+      background: var(--red-strong);
+      padding: 0.3rem 0.7rem;
+      border-radius: 3px;
+      font-weight: 700;
+      font-size: 0.93rem;
+    }
+    nav li.nav-emergency { display: none; }
+    nav { width: 100%; overflow-x: auto; }
+    nav ul { flex-wrap: nowrap; padding-bottom: 0.25rem; }
+    nav a { white-space: nowrap; }
+  }
+
+  main { max-width: 68rem; margin: 0 auto; padding: 0 1.25rem; }
+
+  /* Photo banner */
+  .hero-photo {
+    position: relative;
+    height: clamp(26rem, 68vh, 42rem);
+    overflow: hidden;
+    background: var(--ink);
+  }
+  .hero-photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 40%;
+  }
+  .hero-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(33,47,99,0) 35%, rgba(33,47,99,0.88) 100%);
+  }
+  .hero-text {
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    right: 0;
+    bottom: 2.5rem;
+    max-width: 68rem;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+    color: var(--white);
+  }
+  .hero-text .subtitle { color: rgba(255,255,255,0.88); }
+  .credit {
+    position: absolute;
+    z-index: 1;
+    right: 0.75rem;
+    bottom: 0.4rem;
+    margin: 0;
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.7);
+  }
+  .credit a { color: inherit; }
+  @media (min-width: 900px) {
+    /* Widen the photo so the person sits right of the title */
+    .hero-photo img { inset: auto; top: 0; left: 0; width: 124%; height: 100%; object-position: 50% 12%; }
+    .hero-text h1 { font-size: clamp(2.6rem, 4.6vw, 3.9rem); max-width: 11ch; }
+  }
+  @media (max-width: 899px) {
+    /* On phones and tablets, the title sits below the photo */
+    .hero-photo { height: auto; }
+    .hero-photo img {
+      position: relative;
+      display: block;
+      height: clamp(15rem, 46vh, 26rem);
+      object-position: 50% 30%;
+    }
+    .hero-photo::after { display: none; }
+    .hero-text { position: static; padding: 1.5rem 1.25rem 2.25rem; }
+    .credit { top: 0.4rem; bottom: auto; }
+  }
+
+  .credit a:hover { color: var(--white); }
+
+  /* Hero */
+  .hero { padding: 0.5rem 0 2.75rem; }
+  .course-code { margin: 0 0 0.5rem; color: rgba(255,255,255,0.8); font-weight: 500; }
+  h1 {
+    margin: 0;
+    font-size: clamp(2.3rem, 6.5vw, 4.4rem);
+    line-height: 1.02;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    max-width: 14ch;
+    text-shadow: 0 1px 12px rgba(33,47,99,0.35);
+  }
+  .subtitle {
+    margin: 1rem 0 0;
+    font-size: clamp(1.1rem, 2.2vw, 1.35rem);
+    color: var(--fjord);
+    max-width: 38ch;
+  }
+
+  /* Route line: the four legs of the course */
+  .route {
+    list-style: none;
+    margin: 2.75rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    position: relative;
+  }
+  .route::before {
+    content: "";
+    position: absolute;
+    top: 0.55rem;
+    left: 0.55rem;
+    right: 0.55rem;
+    border-top: 2px solid var(--ink);
+  }
+  .route li { position: relative; padding-top: 1.9rem; padding-right: 0.75rem; }
+  .route li::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1.1rem;
+    height: 1.1rem;
+    border-radius: 50%;
+    background: var(--snow);
+    border: 3px solid var(--ink);
+  }
+  .route li.abroad::before { background: var(--ink); }
+  .route a { text-decoration: none; display: block; }
+  .route .place { display: block; font-weight: 700; font-size: 1.15rem; }
+  .route .dates { display: block; color: var(--fjord); font-size: 0.95rem; }
+  .route a:hover .place { color: var(--red); }
+  @media (max-width: 640px) {
+    .route { grid-template-columns: 1fr; gap: 1.1rem; }
+    .route::before {
+      top: 0.55rem; bottom: 2.6rem; left: 0.55rem; right: auto;
+      border-top: 0; border-left: 2px solid var(--ink);
+    }
+    .route li { padding: 0 0 0 2.1rem; }
+  }
+
+  .today-jump {
+    display: none;
+    margin-top: 2rem;
+    background: var(--red-strong);
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 700;
+    padding: 0.6rem 1rem;
+    border-radius: 3px;
+  }
+  .today-jump.is-visible { display: inline-block; }
+  .today-jump:hover { color: var(--white); text-decoration: underline; }
+
+  /* Notices */
+  .notices {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--frost);
+    border: 1px solid var(--frost);
+    margin: 0 0 3.5rem;
+  }
+  .notice { background: var(--white); padding: 1.25rem 1.25rem 1.4rem; }
+  .notice h2 { margin: 0 0 0.4rem; font-size: 1.05rem; font-weight: 700; }
+  .notice p { margin: 0; font-size: 0.98rem; }
+  @media (max-width: 860px) { .notices { grid-template-columns: 1fr; } }
+
+  /* Schedule */
+  .schedule-head { max-width: 42rem; margin-bottom: 1.5rem; }
+  .schedule-head h2 { font-size: clamp(1.7rem, 3.5vw, 2.3rem); margin: 0 0 0.6rem; letter-spacing: -0.01em; }
+  .schedule-head p { margin: 0; color: var(--fjord); }
+
+  .leg { margin: 2.5rem 0 0; scroll-margin-top: 1rem; }
+  .leg-title {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin: 0 0 0.75rem;
+    padding-left: 1.85rem;
+    position: relative;
+  }
+  .leg-title::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.45em;
+    width: 1.1rem;
+    height: 1.1rem;
+    border-radius: 50%;
+    border: 3px solid var(--ink);
+    background: var(--snow);
+  }
+  .leg.abroad .leg-title::before { background: var(--ink); }
+  .leg-title h3 { margin: 0; font-size: 1.4rem; }
+  .leg-title .stay { color: var(--fjord); font-size: 0.97rem; }
+
+  .days { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--frost); }
+  .day {
+    display: grid;
+    grid-template-columns: 9.5rem 1fr;
+    gap: 0.25rem 1.5rem;
+    padding: 1rem 0 1rem 0.9rem;
+    border-bottom: 1px solid var(--frost);
+    border-left: 4px solid transparent;
+    scroll-margin-top: 1rem;
+  }
+  .day .when { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .day .where { margin: 0 0 0.2rem; font-weight: 500; }
+  .day .what { margin: 0; max-width: 62ch; }
+  .day.free .what { color: var(--fjord); }
+  .day.is-today { background: var(--white); border-left-color: var(--red); }
+  .today-tag {
+    display: inline-block;
+    margin-left: 0.5rem;
+    background: var(--red-strong);
+    color: var(--white);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.05rem 0.45rem;
+    border-radius: 3px;
+    vertical-align: 0.1em;
+  }
+  .tbc { color: var(--fjord); font-style: italic; }
+  @media (max-width: 640px) {
+    .day { grid-template-columns: 1fr; padding-left: 0.75rem; }
+  }
+
+  /* Links */
+  .links { margin: 4rem 0 0; padding: 2.5rem 0 0; border-top: 2px solid var(--ink); }
+  .links h2 { margin: 0 0 1.25rem; font-size: 1.6rem; }
+  .link-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0 2.5rem;
+  }
+  .link-list li { border-bottom: 1px solid var(--frost); }
+  .link-list a { display: block; padding: 0.8rem 0; font-weight: 500; }
+  .link-list .note { display: block; font-weight: 400; color: var(--fjord); font-size: 0.93rem; }
+  @media (max-width: 640px) { .link-list { grid-template-columns: 1fr; } }
+
+  footer {
+    max-width: 68rem;
+    margin: 4rem auto 0;
+    padding: 1.5rem 1.25rem 3rem;
+    color: var(--fjord);
+    font-size: 0.93rem;
+    border-top: 1px solid var(--frost);
+  }
+  footer p { margin: 0 0 0.35rem; }
+
+  /* Inner pages */
+  .page-head {
+    display: grid;
+    grid-template-columns: 1fr 20rem;
+    gap: 2.5rem;
+    align-items: start;
+    padding: 3rem 0 1rem;
+  }
+  .page-head h1 { max-width: none; text-shadow: none; }
+  .lede { font-size: 1.2rem; color: var(--fjord); max-width: 40ch; margin: 1rem 0 2rem; }
+  .toc ul { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+  .toc li { border-bottom: 1px solid var(--frost); }
+  .toc a { display: block; padding: 0.55rem 0; font-weight: 500; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .side-photo { margin: 0; }
+  .side-photo img { display: block; width: 100%; height: auto; }
+  figcaption { font-size: 0.78rem; color: var(--fjord); margin-top: 0.4rem; }
+  figcaption a { color: inherit; }
+  @media (max-width: 820px) {
+    .page-head { grid-template-columns: 1fr; padding-top: 2rem; }
+    .side-photo img { max-height: 22rem; object-fit: cover; object-position: 50% 62%; }
+  }
+
+  .topic { padding: 2.5rem 0 0.5rem; scroll-margin-top: 1rem; }
+  .topic h2 {
+    font-size: clamp(1.5rem, 3vw, 1.9rem);
+    margin: 0 0 1rem;
+    padding-top: 1.25rem;
+    border-top: 2px solid var(--ink);
+  }
+  .facts { list-style: none; margin: 0; padding: 0; max-width: 46rem; }
+  .facts li { padding: 0.75rem 0; border-bottom: 1px solid var(--frost); }
+  .facts strong { font-weight: 700; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--frost); border: 1px solid var(--frost); max-width: 46rem; margin-bottom: 1rem; }
+  .card { background: var(--white); padding: 1.1rem 1.25rem; }
+  .card h3 { margin: 0 0 0.3rem; font-size: 1.05rem; }
+  .card p { margin: 0; }
+  @media (max-width: 640px) { .two-col { grid-template-columns: 1fr; } }
+  .intro-line { max-width: 46rem; margin: 0 0 1rem; }
+  .phrases { margin: 0; max-width: 46rem; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 2.5rem; }
+  .phrases div { display: flex; gap: 1rem; padding: 0.7rem 0; border-bottom: 1px solid var(--frost); }
+  .phrases dt { font-weight: 700; min-width: 7.5rem; }
+  .phrases dd { margin: 0; }
+  .phrases .say { color: var(--fjord); margin-left: 0.35rem; }
+  @media (max-width: 640px) { .phrases { grid-template-columns: 1fr; } }
+  .route li:not(.abroad)::before { border-color: var(--mn-green); }
+  .leg:not(.abroad) .leg-title::before { border-color: var(--mn-green); }
+  .leg:not(.abroad) .leg-title h3 { color: var(--mn-green); }
+  .callout { background: var(--white); border-left: 6px solid var(--red-strong); padding: 1.1rem 1.25rem 1.2rem; margin: 1.5rem 0 0; max-width: 46rem; }
+  .callout h2 { margin: 0 0 0.5rem; font-size: 1.2rem; }
+  .callout p { margin: 0 0 0.6rem; }
+  .callout p:last-child { margin-bottom: 0; }
+  .page-head.single { grid-template-columns: 1fr; }
+  .page-head.single h1 { font-size: clamp(2.1rem, 6vw, 4.4rem); }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="wordmark" href="index.html">THEO 228 <span>J-Term 2027</span></a>
+    <a class="emergency emergency-mobile" href="emergency.html">Emergency</a>
+    <nav aria-label="Site">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="orientation.html">Orientation</a></li>
+        <li><a href="maps.html">Maps</a></li>
+        <li><a href="lillehammer.html">Lillehammer</a></li>
+        <li><a href="medicines-customs.html" aria-current="page">Medicines and Customs</a></li>
+        <li><a href="fjord.html">Visit a Fjord</a></li>
+        <li class="nav-emergency"><a class="emergency" href="emergency.html">Emergency numbers</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="page-head single">
+  <div class="page-intro">
+    <h1>Medicines and Customs</h1>
+    <p class="lede">What you can and can't bring into Norway, and what to declare when we come home. Read it before you pack.</p>
+    <div class="toc" role="navigation" aria-label="On this page" style="max-width:46rem">
+      <ul>
+        <li><a href="#medicines">Medicines</a></li>
+        <li><a href="#into-norway">Going into Norway</a></li>
+        <li><a href="#coming-home">Coming home</a></li>
+        <li><a href="#sources">Official pages</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<aside class="callout" aria-labelledby="act-now">
+  <h2 id="act-now">Call your doctor or pharmacist now if you take one of these</h2>
+  <p>An ADHD medicine, a sleeping pill, a strong painkiller, or an anxiety medicine. Medicines like these can count as narcotics in Europe. You may need papers for Norway and for our connection in Amsterdam, and offices close for the holidays.</p>
+  <p>You don't need to tell us what you take. These are travel rules, not medical or legal advice. Check your own medicine with your doctor or pharmacist.</p>
+</aside>
+
+<section class="topic" id="medicines">
+  <h2>Medicines</h2>
+  <ul class="facts">
+    <li><strong>All medicines.</strong> Bring enough for the whole program, January 7 to 24, plus a few extra days. Pack them in your carry-on, in the original packaging with the pharmacy label.</li>
+    <li><strong>Regular medicines, prescription or not.</strong> You may bring up to three months' use of each medicine into Norway. They must be for your own use. A prescription, a doctor's certificate, or the pharmacy label can show that.</li>
+    <li><strong>Medicines that contain narcotic substances: Norway.</strong> You may bring up to 30 days' use. If your bottle holds 90 days, don't bring all of it. Ask your pharmacist for a smaller labeled container. You must be able to give Customs papers that show the medicine was prescribed to you, such as a copy of the prescription or a letter from your doctor. At the Oslo airport, go through the red zone, "goods to declare."</li>
+    <li><strong>Medicines that contain narcotic substances: Amsterdam.</strong> We change planes in Amsterdam in both directions, and the Dutch rules apply to transfers too. The Netherlands requires a certificate for medicines under its Opium Act. Its examples are sleeping pills, strong painkillers, ADHD medicines, and medicinal cannabis. The Dutch government also lists anxiety medicines such as Valium. Customs may check for the certificate when you change planes.</li>
+    <li><strong>Which certificate?</strong> The Dutch page says it depends on the country you travel from, and that some certificates must be legalized. We could not confirm what it requires from travelers who start in the United States. A regular doctor's letter may not be enough. Ask your doctor or pharmacist, and ask <a href="https://www.douane.nl/en/contact/">Dutch Customs</a> if they don't know.</li>
+    <li><strong>Which medicines count?</strong> Norway's page does not list them by name, and the lists differ by country. If you aren't sure about yours, ask.</li>
+    <li><strong>Medicines on Norway's doping list,</strong> such as testosterone. You may bring up to 30 days' use, with papers that show it was prescribed to you.</li>
+    <li><strong>CBD.</strong> Leave it at home. Norway treats CBD products made from cannabis as narcotics, even with no THC. That is true even if you bought them legally here.</li>
+  </ul>
+</section>
+
+<section class="topic" id="into-norway">
+  <h2>Going into Norway</h2>
+  <div class="two-col">
+    <div class="card">
+      <h3>Leave at home</h3>
+      <p>Nicotine pouches such as Zyn. Nicotine vapes. Flavored vapes. Heated tobacco and shisha tobacco. CBD. Pepper spray. Meat and dairy. Potatoes.</p>
+    </div>
+    <div class="card">
+      <h3>No need to declare</h3>
+      <p>Clothes, phone, laptop, and other things you use on the program and take home again.</p>
+    </div>
+  </div>
+  <ul class="facts">
+    <li><strong>Red or green?</strong> After you collect your bags in Oslo, you choose a channel. Green means you have nothing to declare. Red means you have goods to declare or goods that need a permit. If you're in doubt, go red and ask the officer.</li>
+    <li><strong>Food.</strong> You can't bring meat or dairy from the United States. That includes jerky, meat sticks, and cheese. Bread, cookies, chocolate, and candy are fine if they have no meat in them.</li>
+    <li><strong>Nicotine.</strong> Nicotine pouches without tobacco are not allowed. A nicotine vape is allowed only with a medical certificate that says you use it to quit smoking.</li>
+    <li><strong>Tobacco.</strong> Age 18 and over: up to 200 cigarettes or 250 grams of other tobacco.</li>
+    <li><strong>Alcohol.</strong> Age 18 for beer and wine, and 20 for anything over 22 percent. The limit is 1 liter of spirits, 1.5 liters of wine, and 2 liters of beer. Nothing over 60 percent.</li>
+    <li><strong>Gifts.</strong> Gifts and other goods that stay in Norway can be worth up to 6,000 NOK in total.</li>
+    <li><strong>Cash.</strong> Declare anything over 25,000 NOK, in any currency, on the way in and on the way out. You won't need cash like that. Cards work almost everywhere.</li>
+    <li><strong>Pepper spray.</strong> Norway treats most defense sprays as weapons that need a police permit. Check your keychain and your bag.</li>
+  </ul>
+</section>
+
+<section class="topic" id="coming-home">
+  <h2>Coming home</h2>
+  <ul class="facts">
+    <li><strong>Declare what you got abroad.</strong> That includes gifts and duty-free purchases. Keep your receipts.</li>
+    <li><strong>The $800 limit.</strong> U.S. residents can usually bring back up to $800 in goods without paying duty. If you go over, declare it and pay the duty.</li>
+    <li><strong>Food.</strong> Declare all of it. If you declare it, you won't be penalized, even if the officer takes it. If you don't, you can be fined.</li>
+    <li><strong>What food is safe to bring?</strong> Solid cheese is generally allowed, and that should cover brown cheese. Packaged chocolate is a good gift. The rules for meat are complicated, so leave meat in Norway, including sausage and reindeer. Leave fresh fruit, vegetables, and plants too.</li>
+    <li><strong>Alcohol and tobacco.</strong> You must be 21 to bring either one back duty-free, even if you bought it legally in Norway. The limit for alcohol is 1 liter. If you are under 21, don't bring any home.</li>
+    <li><strong>Medicines.</strong> Keep them in the original containers and declare them. The Amsterdam rules above apply on the way home too.</li>
+    <li><strong>Cash.</strong> Report it if you have more than $10,000.</li>
+    <li><strong>If you are not a U.S. resident,</strong> some of these limits are lower. Check with U.S. Customs.</li>
+  </ul>
+</section>
+
+<section class="topic" id="sources">
+  <h2>Official pages</h2>
+  <p class="intro-line">We checked these rules on December 22, 2026. Rules can change, and the official pages have the final word.</p>
+  <ul class="facts">
+    <li><a href="https://www.dmp.no/en/manufacturing-import-and-retailing-of-medicines/importing-medicines-for-personal-use/bringing-medicines-into-norway-by-travel">Bringing medicines into Norway by travel</a>, Norwegian Medical Products Agency</li>
+    <li><a href="https://www.netherlandsworldwide.nl/travel-netherlands/taking-medication-netherlands">Can I take medication into the Netherlands?</a>, NetherlandsWorldwide</li>
+    <li><a href="https://www.government.nl/faq/can-i-take-my-medication-abroad">Medicines under the Dutch Opium Act</a>, Government of the Netherlands</li>
+    <li><a href="https://www.toll.no/en/travelling-to-and-from-norway/travel-to-norway">Travelling to Norway</a>, Norwegian Customs</li>
+    <li><a href="https://www.toll.no/en/goods/alcohol-and-tobacco/quotas">Alcohol, tobacco, and nicotine</a>, Norwegian Customs</li>
+    <li><a href="https://www.mattilsynet.no/en/food-and-beverages/personal-import-of-food-to-norway">Bringing food to Norway</a>, Norwegian Food Safety Authority</li>
+    <li><a href="https://toll.no/en/goods/currency">Bringing cash</a>, Norwegian Customs</li>
+    <li><a href="https://toll.no/en/shopping-abroad/red-or-green-channel">Red or green channel</a>, Norwegian Customs</li>
+    <li><a href="https://cbp.gov/travel/international-visitors/know-before-you-visit/customs-duty-information">What you can bring home</a>, U.S. Customs and Border Protection</li>
+    <li><a href="https://cbp.gov/travel/clearing-cbp/bringing-agricultural-products-united-states">Bringing food home</a>, U.S. Customs and Border Protection</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>THEO 228, University of St. Thomas. Faculty: Hans Gustafson and Ryan Dulkin.</p>
+  <p>Last updated December 22, 2026.</p>
+</footer>
+
+</body>
+</html>
